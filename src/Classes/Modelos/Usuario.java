@@ -1,11 +1,35 @@
 package Classes.Modelos;
 
 public class Usuario {
+    private int id;
     private String nome;
     private String login;
     private String senha;
     private String perfil;
-    private boolean status;
+    private boolean ativo;
+
+    public Usuario(int id, String nome, String login, String senha, String perfil, boolean ativo) {
+        this.id = id;
+        this.nome = nome;
+        this.login = login;
+        this.senha = senha;
+        this.perfil = perfil;
+        this.ativo = ativo;
+    }
+
+    public Usuario(String nome, String login, String senha, String perfil) {
+        this.nome = nome;
+        this.login = login;
+        this.senha = senha;
+        this.perfil = perfil;
+    }
+
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public String getNome() {
         return nome;
@@ -35,11 +59,18 @@ public class Usuario {
         this.perfil = perfil;
     }
 
-    public Usuario(String nome, String login, String senha, String perfil, boolean status) {
-        this.nome = nome;
-        this.login = login;
-        this.senha = senha;
-        this.perfil = perfil;
-        this.status = true;
+    public boolean isAtivo() {
+        return ativo;
+    }
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
+    }
+
+    @Override
+    public String toString(){
+        return "Usuário: " + nome +
+                " | Login: " + login +
+                " | Perfil: " + perfil +
+                " | Status: " + (ativo ? "Ativo" : "Desligado");
     }
 }
